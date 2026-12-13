@@ -58,6 +58,8 @@ func _ready() -> void:
 	hud.pressure_requested.connect(_drop_pressure)
 	hud.reset_pressure_requested.connect(_restore_pressure)
 	hud.choke_changed.connect(_set_choke)
+	hud.saturation_mode_changed.connect(_set_saturation_mode)
+	hud.bubble_point_changed.connect(_set_bubble_point)
 	hud.restart_requested.connect(_reset_race)
 	hud.camera_reset_requested.connect(stage.reset_camera)
 	hud.language_changed.connect(dialogue.set_subtitle_language)
@@ -203,6 +205,18 @@ func _restore_pressure() -> void:
 func _set_choke(opening: float) -> void:
 	if not simulation.automatic and not simulation.finished and not get_tree().paused:
 		simulation.set_choke(opening)
+
+
+func _set_saturation_mode(mode: String) -> void:
+	if not simulation.running:
+		simulation.set_saturation_mode(mode)
+		_update_visuals(0.0)
+
+
+func _set_bubble_point(value: float) -> void:
+	if not simulation.running:
+		simulation.set_bubble_point(value)
+		_update_visuals(0.0)
 
 
 func _on_mouth_changed(speaker: String, openness: float) -> void:

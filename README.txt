@@ -18,12 +18,15 @@ OPEN IN GODOT
 
 CONTROLS
 
-In Manual race, press Drop pressure once to cross the bubble point and see
-smaller gas bubbles. Drop pressure again at the default choke opening to
-see elongated gas pockets in slug flow. Adjust the choke opening to explore
-how flow resistance changes the display. Restore pressure to bring the
-example back above the bubble point. The language button switches the HUD
-and subtitles between English and Arabic. The character voices are English.
+Before starting, choose an initial fluid state: Undersaturated, At bubble point,
+or Below bubble point, then set the illustrative bubble-point pressure (Pb).
+Undersaturated starts above Pb with no free gas; At bubble point shows the
+onset after pressure falls; Below bubble point begins with free gas. In Manual
+race, use Drop pressure to lower pressure in steps and watch the gas bubbles
+grow gradually. Drop pressure again at the default choke opening to show the
+illustrative slug-flow regime. Adjust the choke opening to explore the model's
+flow response. Restore pressure to return to the selected initial state. The
+HUD and subtitles switch between English and Arabic.
 
 Space     Start a manual race from idle
 D         Drop pressure during a manual race
@@ -41,9 +44,11 @@ estimated using an idealized inverse-pressure relationship. Choke response
 and flow-regime thresholds are specific to this example. The characters'
 race illustrates gas and liquid motion. Their speeds are stylized.
 
-The project includes English recordings for Olly, Gizmo and the narrator,
-Arabic and English subtitles, original procedural sound effects, and an
-original music loop. It runs offline once downloaded. The Python scripts
+The project includes English character recordings and narration, Arabic and
+English subtitles, original procedural sound effects, and an original music
+loop. The on-screen names are Oily and Gazo. Existing recordings still say
+the previous names, Olly and Gizmo, where spoken. It runs
+offline once downloaded. The Python scripts
 under tools/ regenerate audio assets. Voice regeneration needs edge-tts
 and FFmpeg. Music regeneration needs FFmpeg. Running the game needs Godot.
 Font notices are in assets/fonts/NOTICE.txt.

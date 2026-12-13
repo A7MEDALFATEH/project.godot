@@ -103,7 +103,7 @@ func celebrate(winner: String) -> void:
 	_winner = winner
 	_celebration_time = 3.0
 	var gizmo_wins := winner == "gizmo"
-	_race_status.text = "GIZMO WINS" if gizmo_wins else "OLLY WINS"
+	_race_status.text = "GAZO WINS" if gizmo_wins else "OILY WINS"
 	_race_status.modulate = Color("#82e8ff") if gizmo_wins else Color("#ffce88")
 	for index in range(_confetti.size()):
 		var piece := _confetti[index]
@@ -144,12 +144,12 @@ func _animate_fluids() -> void:
 	var slug_flow := _regime == "slug_flow"
 	var fraction := clampf(_gas * 1.25, 0.0, 1.0)
 	var bubble_limit := int(lerpf(12.0, BUBBLE_COUNT, fraction))
-	var fluid_color := Color("#e39443")
+	var fluid_color := Color("#202329")
 	if bubble_flow:
-		fluid_color = Color("#cd9655")
+		fluid_color = Color("#292d34")
 	elif slug_flow:
-		fluid_color = Color("#7e9bb4")
-	fluid_color.a = 0.075 + _flow * 0.045
+		fluid_color = Color("#343941")
+	fluid_color.a = 0.18 + _flow * 0.06
 	_fluid_material.albedo_color = fluid_color
 	for index in range(_bubble_nodes.size()):
 		var bubble := _bubble_nodes[index]
@@ -159,7 +159,7 @@ func _animate_fluids() -> void:
 		var phase := fposmod(_bubble_phases[index] + _flow_clock * _bubble_speeds[index], 1.0)
 		var angle := _bubble_angles[index] + sin(phase * TAU * 1.8) * 0.35
 		var radius := _bubble_radii[index]
-		var s := _bubble_sizes[index] * lerpf(0.66, 1.6, fraction) * lerpf(0.7, 1.12, phase)
+		var s := _bubble_sizes[index] * lerpf(0.75, 2.1, fraction) * lerpf(0.7, 1.12, phase)
 		bubble.position = Vector3(cos(angle) * radius, lerpf(1.12, 11.3, phase), sin(angle) * radius)
 		bubble.scale = Vector3(s, s * 1.12, s)
 	for index in range(_slugs.size()):
@@ -352,7 +352,7 @@ func _build_tube() -> void:
 	glass.name = "TransparentPressureVessel"
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
-	_fluid_material = _material(Color("#e39443"), 0.0, 0.4)
+	_fluid_material = _material(Color("#202329"), 0.0, 0.4)
 	_fluid_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_fluid_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_fluid_material.render_priority = -2
@@ -411,10 +411,10 @@ func _build_feeds(
 
 
 func _build_fluid_motion() -> void:
-	_bubble_material = _material(Color(0.36, 0.79, 0.95, 0.66), 0.12, 0.37)
+	_bubble_material = _material(Color(0.70, 0.74, 0.78, 0.58), 0.12, 0.37)
 	_bubble_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_bubble_material.emission_enabled = true
-	_bubble_material.emission = Color("#2586a6")
+	_bubble_material.emission = Color("#8c949d")
 	_bubble_material.emission_energy_multiplier = 0.23
 	_bubble_material.render_priority = -1
 	var bubble_mesh := SphereMesh.new()
@@ -431,13 +431,13 @@ func _build_fluid_motion() -> void:
 		_bubble_angles.append(_rng.randf_range(0.0, TAU))
 		_bubble_speeds.append(_rng.randf_range(0.045, 0.19))
 		_bubble_radii.append(_rng.randf_range(0.72, 1.52))
-		_bubble_sizes.append(_rng.randf_range(0.036, 0.127))
+		_bubble_sizes.append(_rng.randf_range(0.025, 0.062))
 
-	_slug_material = _material(Color(0.43, 0.70, 0.95, 0.20), 0.06, 0.25)
+	_slug_material = _material(Color(0.69, 0.73, 0.77, 0.24), 0.06, 0.25)
 	_slug_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_slug_material.render_priority = -1
 	_slug_material.emission_enabled = true
-	_slug_material.emission = Color("#416e9c")
+	_slug_material.emission = Color("#8c949d")
 	_slug_material.emission_energy_multiplier = 0.35
 	var pocket := CapsuleMesh.new()
 	pocket.radius = 1.18
@@ -450,7 +450,7 @@ func _build_fluid_motion() -> void:
 		slug.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_slugs.append(slug)
 
-	var streak_material := _material(Color(1.0, 0.64, 0.26, 0.26), 0.0, 0.7)
+	var streak_material := _material(Color(0.16, 0.17, 0.19, 0.34), 0.0, 0.7)
 	streak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	streak_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	streak_material.render_priority = -1

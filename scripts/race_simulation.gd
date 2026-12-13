@@ -6,7 +6,7 @@ signal event_occurred(event_id: String)
 
 const INITIAL_PRESSURE := 2850.0
 const MIN_PRESSURE := 900.0
-const BUBBLE_POINT := 2300.0
+const DEFAULT_BUBBLE_POINT := 2300.0
 const INITIAL_CHOKE := 0.55
 const PRESSURE_STEP := 700.0
 const GUIDED_CUES := [
@@ -26,8 +26,10 @@ var state: String:
 			return "running"
 		return "finished" if finished else "idle"
 var elapsed := 0.0
+var initial_pressure := INITIAL_PRESSURE
 var pressure := INITIAL_PRESSURE
-var bubble_point := BUBBLE_POINT
+var bubble_point := DEFAULT_BUBBLE_POINT
+var saturation_mode := "undersaturated"
 var choke := INITIAL_CHOKE
 var regime := "single_phase"
 var gas_visible := false
@@ -64,13 +66,13 @@ func reset() -> void:
 	automatic = false
 	elapsed = 0.0
 	choke = INITIAL_CHOKE
-	pressure = INITIAL_PRESSURE
-	regime = "single_phase"
-	gas_visible = false
+	pressure = _initial_pressure_for_mode()
+	regime = "bubble_flow" if pressure < bubble_point else "single_phase"
+	gas_visible = pressure < bubble_point
 	olly_progress = 0.0
 	gizmo_progress = 0.0
 	winner = ""
-	_pressure_command = INITIAL_PRESSURE
+	_pressure_command = initial_pressure
 	_choke_response = INITIAL_CHOKE
 	_choke_anchor = INITIAL_CHOKE
 	_choke_event_at = -10.0
@@ -85,6 +87,37 @@ func reset() -> void:
 	_update_rates()
 
 
+func set_saturation_mode(mode: String) -> void:
+	if mode not in ["undersaturated", "at_bubble_point", "below_bubble_point"]:
+		return
+	saturation_mode = mode
+	_update_initial_pressure()
+	if not running:
+		reset()
+
+
+func set_bubble_point(value: float) -> void:
+	bubble_point = clampf(value, 1200.0, 2800.0)
+	_update_initial_pressure()
+	if not running:
+		reset()
+
+
+func _update_initial_pressure() -> void:
+	match saturation_mode:
+		"at_bubble_point":
+			initial_pressure = bubble_point
+		"below_bubble_point":
+			initial_pressure = maxf(MIN_PRESSURE, bubble_point - 350.0)
+		_:
+			initial_pressure = clampf(maxf(INITIAL_PRESSURE, bubble_point + 300.0), bubble_point + 1.0, 3100.0)
+
+
+func _initial_pressure_for_mode() -> float:
+	_update_initial_pressure()
+	return initial_pressure
+
+
 func start(guided: bool = false) -> void:
 	var starting_opening := choke if not guided and not running and not finished else INITIAL_CHOKE
 	reset()
@@ -92,6 +125,8 @@ func start(guided: bool = false) -> void:
 	automatic = guided
 	running = true
 	event_occurred.emit("race_start")
+	if gas_visible:
+		event_occurred.emit("gas_appeared")
 
 
 func set_choke(value: float) -> void:
@@ -144,9 +179,9 @@ func step(delta: float) -> void:
 
 func _update_rates() -> void:
 	liquid_rate = 1.55 * pow(_choke_response, 0.83)
-	var liberated := clampf((BUBBLE_POINT - pressure) / (BUBBLE_POINT - MIN_PRESSURE), 0.0, 1.0)
-	var volume_ratio := BUBBLE_POINT / minf(BUBBLE_POINT, pressure)
-	gas_expansion = clampf((volume_ratio - 1.0) / (BUBBLE_POINT / MIN_PRESSURE - 1.0), 0.0, 1.0)
+	var liberated := clampf((bubble_point - pressure) / (bubble_point - MIN_PRESSURE), 0.0, 1.0)
+	var volume_ratio := bubble_point / minf(bubble_point, pressure)
+	gas_expansion = clampf((volume_ratio - 1.0) / (bubble_point / MIN_PRESSURE - 1.0), 0.0, 1.0)
 	gas_rate = liquid_rate * 0.88 * liberated * volume_ratio
 	var total_rate := liquid_rate + gas_rate
 	gas_fraction = gas_rate / total_rate if total_rate > 0.005 else 0.0
@@ -156,7 +191,7 @@ func _update_rates() -> void:
 func _update_regime() -> void:
 	var old_gas := gas_visible
 	var old_regime := regime
-	gas_visible = pressure < BUBBLE_POINT
+	gas_visible = pressure < bubble_point
 	if not gas_visible:
 		regime = "single_phase"
 	elif regime == "slug_flow":

@@ -40,18 +40,18 @@ const REGIME_COLORS := {
 const LESSONS := {
 	"idle": ["Start a race to see how pressure changes the way oil and gas move.",
 		"ابدأ السباق لتشاهد كيف يؤثر الضغط على حركة النفط والغاز."],
-	"race_start": ["At high pressure, gas stays dissolved in the oil while Olly rises.",
-		"عند الضغط العالي يبقى الغاز مذاباً في النفط بينما يصعد أولي."],
+	"race_start": ["At high pressure, gas stays dissolved in the oil while Oily rises.",
+		"عند الضغط العالي يبقى الغاز مذاباً في النفط بينما يصعد أويلي."],
 	"pressure_drop": ["Watch the pressure fall toward the bubble point.",
 		"راقب انخفاض الضغط نحو نقطة الفقاعات."],
 	"bubble_point_crossed": ["Below the bubble point, dissolved gas comes out of the oil.",
 		"تحت ضغط نقطة الفقاعات يتحرر الغاز المذاب من النفط."],
-	"gas_appeared": ["Gizmo is free gas. Bubbles can move upward faster than the oil.",
-		"غيزمو يمثل الغاز الحر. يمكن للفقاعات الصعود أسرع من النفط."],
+	"gas_appeared": ["Gazo is free gas. Bubbles can move upward faster than the oil.",
+		"غازو يمثل الغاز الحر. يمكن للفقاعات الصعود أسرع من النفط."],
 	"bubble_flow": ["Small gas bubbles travel through a continuous liquid phase.",
 		"تتحرك فقاعات الغاز الصغيرة عبر طور سائل متصل."],
-	"gas_accelerated": ["Gas slips upward through the liquid and gains ground on Olly.",
-		"ينزلق الغاز صعوداً خلال السائل ويقترب من أولي."],
+	"gas_accelerated": ["Gas slips upward through the liquid and gains ground on Oily.",
+		"ينزلق الغاز صعوداً خلال السائل ويقترب من أويلي."],
 	"slug_flow": ["Large gas pockets alternate with liquid slugs, making the flow pulse.",
 		"تتناوب جيوب الغاز الكبيرة مع سدادات سائلة، فيصبح الجريان نابضاً."],
 	"choke_changed": ["Changing the choke opening changes resistance and flow.",
@@ -170,7 +170,7 @@ func sync_state(simulation: Node) -> void:
 
 	if finished:
 		var olly_wins: bool = simulation.winner == "olly"
-		_race_status.text = _tr("Olly wins!", "أولي يفوز!") if olly_wins else _tr("Gizmo wins!", "غيزمو يفوز!")
+		_race_status.text = _tr("Oily wins!", "أويلي يفوز!") if olly_wins else _tr("Gazo wins!", "غازو يفوز!")
 		_race_status.add_theme_color_override("font_color", AMBER if olly_wins else CYAN)
 	elif running:
 		_race_status.text = _tr("Paused", "متوقف مؤقتاً") if _paused else _tr("Race in progress", "السباق جارٍ")
@@ -364,10 +364,10 @@ func _build_left() -> void:
 	var stack := _vertical(panel, 11)
 	_caption(stack, "RACE TO THE SURFACE", "سباق نحو السطح", 14, MUTED, true)
 	_race_status = _label(stack, "Ready to race", 24, TEXT, true, true)
-	var progress := _add_racer(stack, "Olly · Oil", "أولي · النفط", AMBER)
+	var progress := _add_racer(stack, "Oily · Oil", "أويلي · النفط", AMBER)
 	_olly_value = progress[0]
 	_olly_bar = progress[1]
-	progress = _add_racer(stack, "Gizmo · Gas", "غيزمو · الغاز", CYAN)
+	progress = _add_racer(stack, "Gazo · Gas", "غازو · الغاز", CYAN)
 	_gizmo_value = progress[0]
 	_gizmo_bar = progress[1]
 	_line(stack)

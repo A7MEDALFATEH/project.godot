@@ -14,8 +14,8 @@
     },
     "O03": {
       "speaker": "olly",
-      "text": "Nobody can stop the mighty Olly!",
-      "arabic": "لا أحد يستطيع إيقاف أولي العظيم!",
+      "text": "Nobody can stop the mighty Oily!",
+      "arabic": "لا أحد يستطيع إيقاف أويلي العظيم!",
       "emotion": "confident"
     },
     "O04": {
@@ -177,8 +177,8 @@
     },
     "O30": {
       "speaker": "olly",
-      "text": "Come on, Olly! You can do this!",
-      "arabic": "هيّا يا أولي! يمكنك فعلها!",
+      "text": "Come on, Oily! You can do this!",
+      "arabic": "هيّا يا أويلي! يمكنك فعلها!",
       "emotion": "confident"
     },
     "O31": {
@@ -189,14 +189,14 @@
     },
     "O32": {
       "speaker": "olly",
-      "text": "Not so fast, Gizmo!",
-      "arabic": "على مهلك يا غيزمو!",
+      "text": "Not so fast, Gazo!",
+      "arabic": "على مهلك يا غازو!",
       "emotion": "competitive"
     },
     "O33": {
       "speaker": "olly",
-      "text": "Okay, Gizmo. You're pretty fast!",
-      "arabic": "حسنًا يا غيزمو، أنت سريع حقًا!",
+      "text": "Okay, Gazo. You're pretty fast!",
+      "arabic": "حسنًا يا غازو، أنت سريع حقًا!",
       "emotion": "happy"
     },
     "O34": {
@@ -219,8 +219,8 @@
     },
     "G02": {
       "speaker": "gizmo",
-      "text": "Hello, Olly! Did you miss me?",
-      "arabic": "مرحبًا يا أولي! هل اشتقت إليّ؟",
+      "text": "Hello, Oily! Did you miss me?",
+      "arabic": "مرحبًا يا أويلي! هل اشتقت إليّ؟",
       "emotion": "playful"
     },
     "G03": {
@@ -267,8 +267,8 @@
     },
     "G10": {
       "speaker": "gizmo",
-      "text": "Too slow, Olly! Too slow!",
-      "arabic": "أنت بطيء جدًا يا أولي! بطيء جدًا!",
+      "text": "Too slow, Oily! Too slow!",
+      "arabic": "أنت بطيء جدًا يا أويلي! بطيء جدًا!",
       "emotion": "playful"
     },
     "G11": {
@@ -303,8 +303,8 @@
     },
     "G16": {
       "speaker": "gizmo",
-      "text": "Olly! Hold on tight!",
-      "arabic": "أولي! تمسّك جيّدًا!",
+      "text": "Oily! Hold on tight!",
+      "arabic": "أويلي! تمسّك جيّدًا!",
       "emotion": "afraid"
     },
     "G17": {
@@ -425,8 +425,8 @@
     },
     "N02": {
       "speaker": "narrator",
-      "text": "Meet Olly, our confident little oil drop!",
-      "arabic": "تعرّفوا إلى أولي، قطرة النفط الصغيرة الواثقة بنفسها!",
+      "text": "Meet Oily, our confident little oil drop!",
+      "arabic": "تعرّفوا إلى أويلي، قطرة النفط الصغيرة الواثقة بنفسها!",
       "emotion": "happy"
     },
     "N03": {
@@ -443,8 +443,8 @@
     },
     "N05": {
       "speaker": "narrator",
-      "text": "And now, Olly has some unexpected company!",
-      "arabic": "وها هو ضيف غير متوقّع ينضمّ إلى أولي!",
+      "text": "And now, Oily has some unexpected company!",
+      "arabic": "وها هو ضيف غير متوقّع ينضمّ إلى أويلي!",
       "emotion": "happy"
     },
     "N06": {
@@ -501,8 +501,8 @@
     },
     "X11": {
       "speaker": "olly",
-      "text": "Hey, Gizmo! Why are you always in such a hurry?",
-      "arabic": "أهلًا يا غيزمو! لماذا أنت مستعجل دائمًا؟",
+      "text": "Hey, Gazo! Why are you always in such a hurry?",
+      "arabic": "أهلًا يا غازو! لماذا أنت مستعجل دائمًا؟",
       "emotion": "playful"
     },
     "X12": {
@@ -525,8 +525,8 @@
     },
     "X21": {
       "speaker": "gizmo",
-      "text": "Hey, Olly! Wanna race?",
-      "arabic": "أهلًا يا أولي! هل تريد أن نتسابق؟",
+      "text": "Hey, Oily! Wanna race?",
+      "arabic": "أهلًا يا أويلي! هل تريد أن نتسابق؟",
       "emotion": "competitive"
     },
     "X22": {
@@ -598,14 +598,14 @@
     },
     "X61": {
       "speaker": "gizmo",
-      "text": "Olly! Look! I'm floating!",
-      "arabic": "أولي! انظر! أنا أطفو!",
+      "text": "Oily! Look! I'm floating!",
+      "arabic": "أويلي! انظر! أنا أطفو!",
       "emotion": "excited"
     },
     "X62": {
       "speaker": "olly",
-      "text": "You're a gas bubble, Gizmo!",
-      "arabic": "أنت فقّاعة غاز يا غيزمو!",
+      "text": "You're a gas bubble, Gazo!",
+      "arabic": "أنت فقّاعة غاز يا غازو!",
       "emotion": "playful"
     },
     "X63": {
@@ -616,8 +616,8 @@
     },
     "X15": {
       "speaker": "both",
-      "text": "[Olly and Gizmo laugh]",
-      "arabic": "[يضحك أولي وغيزمو]",
+      "text": "[Oily and Gazo laugh]",
+      "arabic": "[يضحك أويلي وغازو]",
       "emotion": "laughing",
       "tracks": [
         "X15_OLLY",

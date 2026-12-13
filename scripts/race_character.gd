@@ -77,8 +77,10 @@ func set_mouth(openness: float) -> void:
 
 func set_emotion(emotion: String) -> void:
 	_target_expression = EXPRESSIONS.get(emotion, EXPRESSIONS["neutral"])
+	_target_expression.z = minf(_target_expression.z, 0.12)
+	_target_expression.w = maxf(_target_expression.w, 1.0)
 	_target_brow_tilt = BROWS.get(emotion, BROWS["neutral"])
-	_target_smile_rotation = PI if emotion == "frustrated" else 0.0
+	_target_smile_rotation = 0.0
 
 
 func set_motion(intensity: float, direction: float = 0.0) -> void:
@@ -147,41 +149,41 @@ func _blink_amount(delta: float) -> float:
 
 
 func _build_drop() -> void:
-	var body_material := _surface(Color(1.0, 0.77, 0.36), 0.23, 0.08, 0.25)
+	var body_material := _surface(Color("#202329"), 0.23, 0.08, 0.10)
 	body_material.vertex_color_use_as_albedo = true
 	_mesh(_visual, _drop_mesh(), Vector3.ZERO, Vector3.ONE, body_material)
-	var glint := _surface(Color(1.0, 0.79, 0.42), 0.26, 0.0, 0.40)
+	var glint := _surface(Color("#9299a2"), 0.26, 0.0, 0.22)
 	var big_glint := _ball(_visual, Vector3(-0.194, 0.32, 0.265), Vector3(0.057, 0.108, 0.032), glint)
 	big_glint.rotation.z = deg_to_rad(-26.0)
 	_ball(_visual, Vector3(-0.105, 0.455, 0.247), Vector3(0.026, 0.035, 0.021), glint)
 	_build_limbs(
-		_surface(Color("#b95915"), 0.32, 0.07, 0.10),
-		_surface(Color("#ffbe4c"), 0.28, 0.03, 0.24)
+		_surface(Color("#30343b"), 0.32, 0.07, 0.10),
+		_surface(Color("#777f89"), 0.28, 0.03, 0.14)
 	)
 
 
 func _build_bubble() -> void:
-	var shell := _surface(Color(0.19, 0.84, 1.0, 0.35), 0.21, 0.06, 0.32)
+	var shell := _surface(Color(0.70, 0.74, 0.78, 0.42), 0.21, 0.06, 0.18)
 	shell.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_ball(_visual, Vector3.ZERO, Vector3(0.54, 0.56, 0.51), shell)
 	_ball(
 		_visual, Vector3(0.0, -0.022, 0.0), Vector3(0.453, 0.472, 0.417),
-		_surface(Color("#176bac"), 0.36, 0.15, 0.55)
+		_surface(Color("#777f89"), 0.36, 0.15, 0.18)
 	)
-	var accent := _surface(Color("#a7f3ff"), 0.23, 0.03, 0.65)
+	var accent := _surface(Color("#e4e8ec"), 0.23, 0.03, 0.30)
 	_mesh(
 		_visual,
 		_arc_mesh(Vector3(0.0, -0.01, 0.205), Vector2(0.45, 0.45), PI * 0.57, PI * 0.91, 0.017),
 		Vector3.ZERO, Vector3.ONE, accent
 	)
 	_ball(_visual, Vector3(-0.397, 0.181, 0.222), Vector3(0.029, 0.042, 0.026), accent)
-	var decoration := _surface(Color("#54dffc"), 0.28, 0.10, 0.58)
+	var decoration := _surface(Color("#c7cdd3"), 0.28, 0.10, 0.22)
 	for index in range(3):
 		var radius := 0.062 - index * 0.011
 		_bubblelets.append(_ball(_visual, Vector3.ZERO, Vector3.ONE * radius, decoration))
 	_build_limbs(
-		_surface(Color("#207db8"), 0.30, 0.05, 0.25),
-		_surface(Color("#76d9f6"), 0.27, 0.03, 0.42)
+		_surface(Color("#626a74"), 0.30, 0.05, 0.14),
+		_surface(Color("#b4bbc2"), 0.27, 0.03, 0.22)
 	)
 
 

@@ -42,10 +42,10 @@ const SUBTITLE_COLORS := {
 	"both": Color.WHITE,
 }
 const ENGLISH_NAMES := {
-	"olly": "Olly", "gizmo": "Gizmo", "narrator": "Narrator", "both": "Olly and Gizmo",
+	"olly": "Oily", "gizmo": "Gazo", "narrator": "Narrator", "both": "Oily and Gazo",
 }
 const ARABIC_NAMES := {
-	"olly": "أولي", "gizmo": "غيزمو", "narrator": "الراوي", "both": "أولي وغيزمو",
+	"olly": "أويلي", "gizmo": "غازو", "narrator": "الراوي", "both": "أويلي وغازو",
 }
 
 @export var audio_root := "res://audio"
