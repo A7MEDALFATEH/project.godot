@@ -12,6 +12,8 @@ signal restart_requested
 signal pause_requested
 signal fullscreen_requested
 signal mute_requested
+signal saturation_mode_changed(mode: String)
+signal bubble_point_changed(value: float)
 
 const LATIN := preload("res://assets/fonts/NotoSans-Regular.ttf")
 const LATIN_BOLD := preload("res://assets/fonts/NotoSans-Bold.ttf")
@@ -102,6 +104,9 @@ var _locale: Button
 var _mute: Button
 var _muted := false
 var _paused := false
+var _saturation_mode := "undersaturated"
+var _saturation_button: Button
+var _bubble_point_input: SpinBox
 var _last_tick := -100
 var _last_simulation: Node
 
@@ -135,6 +140,9 @@ func sync_state(simulation: Node) -> void:
 	var finished: bool = simulation.finished
 	_manual.disabled = running
 	_guided.disabled = running
+	_saturation_button.disabled = running
+	_bubble_point_input.editable = not running
+	_bubble_point_input.set_value_no_signal(simulation.bubble_point)
 	_drop.disabled = not running or automatic
 	_restore.disabled = not running or automatic
 	_choke_slider.editable = not automatic and not finished
@@ -340,11 +348,18 @@ func _progress(parent: Control, fill: Color, thickness: int = 7) -> ProgressBar:
 
 
 func _build_header() -> void:
-	var panel := _panel(Vector4(0, 0, 1, 0), Vector4(26, 22, -26, 105), 24, 10)
-	var row := _horizontal(panel, 18)
+	var panel := _panel(Vector4(0, 0, 1, 0), Vector4(26, 18, -26, 154), 18, 8)
+	var row := _horizontal(panel, 12)
+	_add_logo(row, "res://assets/logos/university_of_kirkuk.webp", "University of Kirkuk")
+	_add_logo(row, "res://assets/logos/college_of_engineering.webp", "College of Engineering")
 	var identity := _vertical(row, 0)
-	_caption(identity, "THE WELLBORE FLUID RACE", "سباق الموائع في البئر", 28, TEXT, true)
-	_caption(identity, "Oil and gas in production tubing", "النفط والغاز داخل أنبوب الإنتاج", 15, MUTED)
+	identity.custom_minimum_size.x = 770.0
+	_caption(identity, "THE WELLBORE FLUID RACE", "سباق الموائع في البئر", 24, TEXT, true)
+	_caption(identity, "Oil and gas in production tubing", "النفط والغاز داخل أنبوب الإنتاج", 14, MUTED)
+	_caption(identity, "University of Kirkuk · College of Engineering", "جامعة كركوك · كلية الهندسة", 11, MUTED)
+	_caption(identity, "Supervisor: Assist. Prof. Dr. Mohammed Jawad Zeinalabideen", "المشرف: Assist. Prof. Dr. Mohammed Jawad Zeinalabideen", 11, MUTED)
+	_caption(identity, "Students: Ahmed Al-Fateh Mohammed · Ruqia Mustafa · Muna Abaas · Muna Mohammed", "الطلبة: Ahmed Al-Fateh Mohammed · Ruqia Mustafa · Muna Abaas · Muna Mohammed", 10, MUTED)
+	_caption(identity, "Display depth: 2400 m (schematic). Field casing, tubing and perforation data are not supplied.", "عمق العرض: 2400 م (تخطيطي). لم تُزوّد بيانات حقلية للكيسنغ والأنبوب والتثقيب.", 10, MUTED, false, true)
 	_spacer(row)
 	var flow := _vertical(row, 0)
 	var flow_caption := _caption(flow, "FLOW REGIME", "نمط الجريان", 13, MUTED, true)
@@ -359,8 +374,23 @@ func _build_header() -> void:
 	_clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 
+func _add_logo(parent: Control, path: String, description: String) -> void:
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size = Vector2(48.0, 62.0)
+	frame.add_theme_stylebox_override("panel", _box(Color("#f7f8fa"), Color("#465b71"), 7, 3, 3))
+	frame.tooltip_text = description
+	parent.add_child(frame)
+	var image := TextureRect.new()
+	image.texture = load(path) as Texture2D
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(image)
+
+
 func _build_left() -> void:
-	var panel := _panel(Vector4(0, 0, 0, 0), Vector4(26, 119, 305, 508))
+	var panel := _panel(Vector4(0, 0, 0, 0), Vector4(26, 160, 305, 548))
 	var stack := _vertical(panel, 11)
 	_caption(stack, "RACE TO THE SURFACE", "سباق نحو السطح", 14, MUTED, true)
 	_race_status = _label(stack, "Ready to race", 24, TEXT, true, true)
@@ -388,7 +418,7 @@ func _add_racer(parent: Control, english: String, arabic: String, color: Color) 
 
 
 func _build_telemetry() -> void:
-	var panel := _panel(Vector4(1, 0, 1, 0), Vector4(-305, 119, -26, 523))
+	var panel := _panel(Vector4(1, 0, 1, 0), Vector4(-305, 160, -26, 628))
 	var stack := _vertical(panel, 10)
 	_caption(stack, "WELL CONDITIONS", "ظروف البئر", 14, MUTED, true)
 	_caption(stack, "Flowing pressure", "ضغط الجريان", 16, TEXT)
@@ -411,6 +441,12 @@ func _build_telemetry() -> void:
 	_telemetry["fraction"] = _reading(stack, "Free gas fraction", "نسبة الغاز الحر", "0%")
 	_telemetry["choke"] = _reading(stack, "Choke opening", "فتحة صمام الخنق", "0%")
 	_caption(stack, "Illustrative simulation values", "قيم محاكاة توضيحية", 13, MUTED, false, true)
+	_line(stack)
+	_caption(stack, "WELL COMPLETION SCHEMATIC", "مخطط إكمال البئر", 13, MUTED, true)
+	_caption(stack, "Casing surrounds the well; tubing carries production; perforations connect the formation to the well.", "الكيسنغ يحيط بالبئر، والـTubing ينقل الإنتاج، والتثقيب يصل المكمن بالبئر.", 12, TEXT, false, true)
+	_caption(stack, "Display depth: 0–2400 m (schematic only). Casing/tubing sizes and perforation interval: add sourced well data.", "عمق العرض: 0–2400 م (تخطيطي). أقطار الكيسنغ والأنبوب وعمق التثقيب: أضف بيانات بئر موثقة.", 11, MUTED, false, true)
+	_caption(stack, "Color key: Oil = black · Water = blue (not simulated) · Gas = smoke gray.", "دليل الألوان: النفط أسود · الماء أزرق (غير ممثل) · الغاز رمادي دخاني.", 11, MUTED, false, true)
+	_caption(stack, "Bubble-point threshold is simplified; this is not a laboratory PVT model.", "نموذج نقطة الفقاعة مبسط، وليس دراسة PVT مختبرية.", 11, MUTED, false, true)
 
 
 func _reading(parent: Control, english: String, arabic: String, default_value: String, color := TEXT) -> Label:
@@ -437,6 +473,23 @@ func _build_controls() -> void:
 	_drop = _button(pressure_controls, "Drop pressure", "خفض الضغط", func() -> void: pressure_requested.emit(), "Lower pressure below the bubble point · D", "اخفض الضغط دون نقطة الفقاعات · D")
 	_drop.add_theme_stylebox_override("normal", _box(Color("#3a2b24"), Color("#896647"), 9, 11, 5))
 	_restore = _button(pressure_controls, "Restore pressure", "استعادة الضغط", func() -> void: reset_pressure_requested.emit(), "Raise the pressure again", "ارفع الضغط من جديد")
+
+	var pvt := _vertical(controls, 5)
+	pvt.custom_minimum_size.x = 184.0
+	_caption(pvt, "INITIAL PVT STATE", "حالة PVT الابتدائية", 13, MUTED, true)
+	_saturation_button = _button(pvt, "Undersaturated", "غير مشبع", _cycle_saturation_mode, "Click to cycle: undersaturated, at bubble point, below bubble point", "انقر للتبديل: غير مشبع، عند نقطة الفقاعة، دون نقطة الفقاعة")
+	_saturation_button.custom_minimum_size.x = 184.0
+	var pb_row := _horizontal(pvt, 4)
+	_caption(pb_row, "Bubble point Pb · psi", "نقطة الفقاعة Pb · psi", 11, MUTED, true)
+	_spacer(pb_row)
+	_bubble_point_input = SpinBox.new()
+	_bubble_point_input.min_value = 1200.0
+	_bubble_point_input.max_value = 2800.0
+	_bubble_point_input.step = 50.0
+	_bubble_point_input.value = 2300.0
+	_bubble_point_input.custom_minimum_size = Vector2(94.0, 32.0)
+	_bubble_point_input.value_changed.connect(func(value: float) -> void: bubble_point_changed.emit(value))
+	pb_row.add_child(_bubble_point_input)
 
 	var valve := _vertical(controls, 6)
 	valve.custom_minimum_size.x = 164.0
@@ -528,11 +581,32 @@ func _apply_language() -> void:
 	_locale.text_direction = Control.TEXT_DIRECTION_LTR if is_arabic else Control.TEXT_DIRECTION_RTL
 	_locale.language = "en" if is_arabic else "ar"
 	_refresh_lesson()
+	_sync_saturation_mode_label()
 	set_paused(_paused)
 	set_muted(_muted)
 	if is_instance_valid(_last_simulation):
 		_last_tick = -100
 		sync_state(_last_simulation)
+
+
+func _cycle_saturation_mode() -> void:
+	var modes := ["undersaturated", "at_bubble_point", "below_bubble_point"]
+	var current := modes.find(_saturation_mode)
+	_saturation_mode = modes[(current + 1) % modes.size()]
+	_sync_saturation_mode_label()
+	saturation_mode_changed.emit(_saturation_mode)
+
+
+func _sync_saturation_mode_label() -> void:
+	if not is_instance_valid(_saturation_button):
+		return
+	var labels := {
+		"undersaturated": ["Undersaturated", "غير مشبع"],
+		"at_bubble_point": ["At bubble point", "عند نقطة الفقاعة"],
+		"below_bubble_point": ["Below bubble point", "دون نقطة الفقاعة"],
+	}
+	var pair: Array = labels[_saturation_mode]
+	_saturation_button.text = _tr(pair[0], pair[1])
 
 
 func _refresh_lesson() -> void:
